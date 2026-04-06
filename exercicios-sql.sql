@@ -154,3 +154,56 @@ JOIN cliente c ON ped.id_cliente = c.id_cliente
 WHERE p.departamento = 'Eletrônico'
 
 --questão 13--
+SELECT c.estado AS Estado, 
+AVG(p.valor_total_pago) AS Valor_Médio
+FROM pedido p
+JOIN cliente c ON p.id_cliente = c.id_cliente
+GROUP BY c.estado
+HAVING AVG(p.valor_total_pago) > 500;
+
+--questão 14--
+SELECT v.nome AS Vendedor,
+SUM(p.comissao_vendedor) AS Comissão_total
+FROM pedido p
+JOIN vendedor v ON p.id_vendedor = v.id_vendedor
+GROUP BY v.nome
+HAVING SUM(p.valor_total_pago) > 2.000;
+
+--questão 15--
+SELECT pr.nome AS Produto,
+pr.valor_unitario_produto AS Preço_de_venda,
+AVG(pp.valor_venda) AS Valor_médio_de_venda
+FROM produto pr
+JOIN pedido_produto pp ON pr.id_produto = pp.id_produto
+GROUP BY pr.nome, pr.valor_unitario_produto;
+
+--questão 16--
+SELECT c.nome AS Cliente,
+SUM(p.valor_total_pago) AS Valor_Total_Pago,
+COUNT(p.id_pedido) AS Quantidade_de_pedidos
+FROM cliente c
+JOIN pedido p ON c.id_cliente = p.id_cliente
+GROUP BY c.nome
+ORDER BY Valor_Total_Pago DESC;
+
+--questão 17--
+SELECT *
+FROM produto
+WHERE valor_unitario_produto > 1000 AND
+valor_unitario_produto < 5000;
+
+--questão 18--
+SELECT COUNT(*) AS Total_de_pedidos_realizados
+FROM pedido;
+
+--questão 19--
+SELECT TOP 10 id_pedido,
+valor_frete
+FROM pedido
+ORDER BY valor_frete DESC;
+
+--questão 20--
+SELECT AVG(porcentagem_cupom_desconto) AS Média_de_Desconto
+FROM pedido
+
+--questão 21--
